@@ -1,0 +1,22 @@
+spring:
+  docker:
+    compose:
+      lifecycle-management: start-only
+      skip:
+        in-tests: false
+  liquibase:
+    contexts: dev
+  # Mailpit (compose.yaml): bandeja en http://localhost:8025
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  front-url: http://localhost:5173
+  mail:
+    from: no-reply@gabiporelnorte.local
+    admin: admin@gabiporelnorte.local
+
+logging:
+  level:
+    app.gabiporelnorte: debug

@@ -1,0 +1,56 @@
+# Servidor (pre/prod): docker compose -f compose.prod.yaml up -d --build   (variables en .env)
+name: gabiporelnorte-${SPRING_PROFILES_ACTIVE:?Falta SPRING_PROFILES_ACTIVE en .env}
+
+services:
+  app:
+    build: .
+    image: 'gabiporelnorte:${APP_VERSION:?Falta APP_VERSION en .env}'
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE}
+      DB_URL: 'jdbc:oracle:thin:@oracle:1521/FREEPDB1'
+      DB_USER: ${DB_USER:?Falta DB_USER en .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Falta REDIS_PASSWORD en .env}
+      FRONT_URL: ${FRONT_URL:?Falta FRONT_URL en .env}
+      MAIL_HOST: ${MAIL_HOST:?Falta MAIL_HOST en .env}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USER: ${MAIL_USER:?Falta MAIL_USER en .env}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:?Falta MAIL_PASSWORD en .env}
+      MAIL_FROM: ${MAIL_FROM:?Falta MAIL_FROM en .env}
+      MAIL_ADMIN: ${MAIL_ADMIN:?Falta MAIL_ADMIN en .env}
+    depends_on:
+      oracle:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+  oracle:
+    image: 'gvenzl/oracle-free:23-slim'
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Falta ORACLE_PASSWORD en .env}
+      APP_USER: ${DB_USER}
+      APP_USER_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - 'oracle-data:/opt/oracle/oradata'
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  redis:
+    image: 'redis:8-alpine'
+    command: ['redis-server', '--requirepass', '${REDIS_PASSWORD}']
+    restart: unless-stopped
+  nginx:
+    build: ../gabiporelnorte-front/gabiporelnorte-front
+    image: 'gabiporelnorte-front:${APP_VERSION}'
+    ports:
+      - '80:80'
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  oracle-data:

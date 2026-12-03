@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: gabiporelnorte
+  profiles:
+    # Local: dev. Servidor: variable de entorno SPRING_PROFILES_ACTIVE=pre|prod
+    default: dev
+    group:
+      pre: server
+      prod: server
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml

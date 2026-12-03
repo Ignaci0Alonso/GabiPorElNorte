@@ -1,11 +1,29 @@
+# Desarrollo: lo levanta spring-boot-docker-compose (perfil dev). Variables en .env
 services:
   oracle:
-    image: 'gvenzl/oracle-free:latest'
+    image: 'gvenzl/oracle-free:23-slim'
     environment:
-      - 'ORACLE_PASSWORD=secret'
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:?Falta ORACLE_PASSWORD en .env}
+      APP_USER: ${DB_USER:?Falta DB_USER en .env}
+      APP_USER_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
     ports:
       - '1521'
+    volumes:
+      - 'oracle-data:/opt/oracle/oradata'
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh']
+      interval: 10s
+      timeout: 5s
+      retries: 30
   redis:
-    image: 'redis:latest'
+    image: 'redis:8-alpine'
     ports:
       - '6379'
+  mailpit:
+    image: 'axllent/mailpit'
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
+volumes:
+  oracle-data:
