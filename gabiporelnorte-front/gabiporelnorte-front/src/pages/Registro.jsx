@@ -7,7 +7,7 @@ export default function Registro() {
 
   return (
     <Form onSubmit={registrar} submitLabel="Registrarse" success="Te hemos enviado un email para confirmar la cuenta">
-      <h1>Registrarse</h1>
+      <h2>Registrarse</h2>
       <Field label="Usuario" name="username" required maxLength={20} autoComplete="username" />
       <Field label="Email" name="email" type="email" required maxLength={100} />
       <Field label="Contraseña" name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" />

@@ -5,7 +5,7 @@ import { useAuth } from './AuthContext'
 export default function RequireAuth({ admin = false }) {
   const { user, isAdmin } = useAuth()
   if (user === undefined) return null
-  if (!user) return <Navigate to="/login" replace />
+  if (!user) return <Navigate to="/#login" replace />
   if (admin && !isAdmin) return <Navigate to="/" replace />
   return <Outlet />
 }

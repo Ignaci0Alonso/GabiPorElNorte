@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 
 const link = ({ isActive }) => (isActive ? 'font-semibold underline' : 'hover:underline')
@@ -8,10 +8,10 @@ export default function Layout() {
 
   return (
     <>
-      <nav className="flex flex-wrap items-center justify-center gap-4 border-b border-gray-200 p-4 text-sm sm:justify-start">
-        <NavLink to="/" className={link} end>Inicio</NavLink>
-        <NavLink to="/experiencias" className={link}>Experiencias</NavLink>
-        <NavLink to="/personalizar" className={link}>Personalizar</NavLink>
+      <nav className="sticky top-0 z-10 flex flex-wrap items-center justify-center gap-4 border-b border-gray-200 bg-(--bg) p-4 text-sm sm:justify-start">
+        <Link to="/#inicio" className="hover:underline">Inicio</Link>
+        <Link to="/#experiencias" className="hover:underline">Experiencias</Link>
+        <Link to="/#personalizar" className="hover:underline">Personalizar</Link>
         {user && <NavLink to="/reservas" className={link}>Mis reservas</NavLink>}
         {isAdmin && <NavLink to="/admin/reservas" className={link}>Todas las reservas</NavLink>}
         {isAdmin && <NavLink to="/admin/experiencias/nueva" className={link}>Nueva experiencia</NavLink>}
@@ -23,8 +23,8 @@ export default function Layout() {
             </>
           ) : (
             <>
-              <NavLink to="/login" className={link}>Iniciar sesión</NavLink>
-              <NavLink to="/registro" className={link}>Registrarse</NavLink>
+              <Link to="/#login" className="hover:underline">Iniciar sesión</Link>
+              <Link to="/#registro" className="hover:underline">Registrarse</Link>
             </>
           )}
         </span>

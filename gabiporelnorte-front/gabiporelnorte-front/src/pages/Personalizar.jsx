@@ -24,7 +24,7 @@ export default function Personalizar() {
   // key: remonta el formulario cuando carga el usuario para precargar sus datos
   return (
     <Form key={user?.id} onSubmit={enviar} submitLabel="Enviar" success="Solicitud enviada, te contactaremos pronto">
-      <h1>Personaliza tu experiencia</h1>
+      <h2>Personaliza tu experiencia</h2>
       <Field label="Nombre" name="nombre" required maxLength={50} defaultValue={user?.nombre} />
       <Field label="Apellidos" name="apellidos" required maxLength={100} defaultValue={user?.apellidos} />
       <Field label="Teléfono" name="telefono" type="tel" maxLength={20} defaultValue={user?.telefono} />

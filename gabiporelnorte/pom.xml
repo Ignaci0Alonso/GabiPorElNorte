@@ -17,7 +17,6 @@
 	<modules>
 		<module>business</module>
 		<module>webapi</module>
-		<module>runner</module>
 	</modules>
 	<name />
 	<description />
@@ -89,7 +88,7 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
 				<configuration>
-					<!-- javac en proceso aparte por modulo: en proceso, la compilacion de runner sobrescribe clases de webapi -->
+					<!-- javac en proceso aparte por modulo: en proceso, la compilacion de un modulo puede sobrescribir clases de otro -->
 					<fork>true</fork>
 				</configuration>
 				<executions>

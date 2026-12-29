@@ -11,17 +11,17 @@ export default function Login() {
 
   const entrar = (data) =>
     login(data.get('login'), data.get('password'))
-      .then(() => navigate('/'))
+      .then(() => navigate('/#inicio'))
       .catch((error) => {
         throw { data: { detail: ERRORES[error.status] }, status: error.status }
       })
 
   return (
     <Form onSubmit={entrar} submitLabel="Iniciar sesión">
-      <h1>Iniciar sesión</h1>
+      <h2>Iniciar sesión</h2>
       <Field label="Usuario o email" name="login" required autoComplete="username" />
       <Field label="Contraseña" name="password" type="password" required autoComplete="current-password" />
-      <Link to="/registro" className="text-sm underline">¿No tienes cuenta? Regístrate</Link>
+      <Link to="/#registro" className="text-sm underline">¿No tienes cuenta? Regístrate</Link>
     </Form>
   )
 }

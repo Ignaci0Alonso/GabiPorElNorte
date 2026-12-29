@@ -1,0 +1,23 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-GabiporelnorteApplication<webapi>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "app.gabiporelnorte.gabiporelnorte.GabiporelnorteApplication",
+            "projectName": "webapi",
+            "args": ""
+        },
+        {
+            "type": "java",
+            "name": "Spring Boot-GabiporelnorteApplication<app.gabiporelnorte-webapi>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "app.gabiporelnorte.gabiporelnorte.GabiporelnorteApplication",
+            "projectName": "app.gabiporelnorte-webapi",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

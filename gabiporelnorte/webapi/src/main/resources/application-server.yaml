@@ -1,5 +1,9 @@
 # Comun a pre y prod. Valores por variables de entorno (ver .env.example)
 spring:
+  # Servicios propios (compose.prod.yaml): sin spring-boot-docker-compose
+  docker:
+    compose:
+      enabled: false
   datasource:
     url: ${DB_URL}
     username: ${DB_USER}

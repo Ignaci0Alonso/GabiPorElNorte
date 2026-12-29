@@ -23,7 +23,7 @@ export default function ExperienciaForm() {
       activa: data.get('activa') === 'on',
     }
     return api(id ? `/experiencias/${id}` : '/experiencias', { method: id ? 'PUT' : 'POST', body })
-      .then(() => navigate('/experiencias'))
+      .then(() => navigate('/#experiencias'))
   }
 
   if (!experiencia) return null

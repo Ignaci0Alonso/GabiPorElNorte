@@ -21,7 +21,7 @@ export default function Confirmar() {
   return (
     <section className="flex flex-col items-center gap-4 p-8">
       <p>{MENSAJES[estado]}</p>
-      {estado === 'ok' && <Link to="/login" className="underline">Iniciar sesión</Link>}
+      {estado === 'ok' && <Link to="/#login" className="underline">Iniciar sesión</Link>}
     </section>
   )
 }

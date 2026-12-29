@@ -23,7 +23,7 @@ export default function ExperienciaDetalle() {
       {experiencia.etiquetas?.length > 0 && <p className="text-sm text-gray-500">{experiencia.etiquetas.join(' · ')}</p>}
       <div className="flex flex-wrap gap-4">
         <ReservarAirbnb url={experiencia.url} className="rounded bg-black px-4 py-2 text-white" />
-        <Link to="/personalizar" className="rounded border border-black px-4 py-2">Personalizar experiencia</Link>
+        <Link to="/#personalizar" className="rounded border border-black px-4 py-2">Personalizar experiencia</Link>
       </div>
     </article>
   )
